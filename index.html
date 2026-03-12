@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOWERS</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#020202;
+color:white;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+/* мягкий премиальный фон */
+
+body::before{
+content:"";
+position:absolute;
+inset:-20%;
+background:
+radial-gradient(circle at 30% 20%,rgba(255,255,255,0.03),transparent 25%),
+radial-gradient(circle at 70% 80%,rgba(255,255,255,0.02),transparent 25%);
+filter:blur(80px);
+animation:bgmove 14s ease-in-out infinite alternate;
+}
+
+@keyframes bgmove{
+from{transform:translate(-1%, -1%)}
+to{transform:translate(1%,1%)}
+}
+
+/* рамка */
+
+.frame{
+position:absolute;
+inset:22px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+/* логотип */
+
+.logo{
+position:absolute;
+top:30px;
+left:38px;
+font-size:14px;
+letter-spacing:.28em;
+text-transform:uppercase;
+opacity:.9;
+}
+
+/* центр */
+
+.hero{
+position:relative;
+z-index:2;
+text-align:center;
+}
+
+/* печатающийся текст */
+
+.typing{
+font-size:48px;
+font-weight:300;
+letter-spacing:-0.01em;
+text-shadow:0 0 20px rgba(255,255,255,0.04);
+}
+
+.cursor{
+display:inline-block;
+width:1px;
+height:.9em;
+background:white;
+margin-left:8px;
+animation:blink .9s infinite;
+}
+
+@keyframes blink{
+0%,49%{opacity:1}
+50%,100%{opacity:0}
+}
+
+/* адаптив */
+
+@media (max-width:768px){
+
+.typing{
+font-size:34px;
+}
+
+.logo{
+top:20px;
+left:20px;
+font-size:12px;
+}
+
+.frame{
+inset:12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="frame"></div>
+
+<div class="logo">TOWERS</div>
+
+<div class="hero">
+
+<div class="typing">
+<span id="text"></span><span class="cursor"></span>
+</div>
+
+</div>
+
+<script>
+
+const words = [
+"Маркетинг",
+"AI",
+"Таргетинг",
+"Брендинг",
+"Скоро!"
+]
+
+let i = 0
+let j = 0
+let currentWord = ""
+let isDeleting = false
+
+function type(){
+
+currentWord = words[i]
+
+if(isDeleting){
+j--
+}else{
+j++
+}
+
+document.getElementById("text").textContent = currentWord.substring(0,j)
+
+if(!isDeleting && j === currentWord.length){
+isDeleting = true
+setTimeout(type,1200)
+return
+}
+
+if(isDeleting && j === 0){
+isDeleting = false
+i++
+
+if(i === words.length){
+i = 0
+}
+}
+
+setTimeout(type,isDeleting ? 60 : 110)
+}
+
+setTimeout(type,700)
+
+</script>
+
+</body>
+</html>
